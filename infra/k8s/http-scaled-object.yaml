@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: ecstatic-karthik-44b60164b0-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-0ac8bd-coll-fe54a7966bf34f43a679168864de653e/ # e.g. /infallible-naveen-... ecstatic-karthik-44b60164b0/
+  scaleTargetRef:
+    name: ecstatic-karthik-44b60164b0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: ecstatic-karthik-44b60164b0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
